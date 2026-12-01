@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package keys.identity.v1;
+
+option go_package = "github.com/Saperart/Systems-Engineering-Course/task6/pkg/generated/identity;rpc";
+
+service Identity {
+  rpc Register(Credentials) returns (Session);
+  rpc Login(Credentials) returns (Session);
+  rpc Resolve(Token) returns (Principal);
+  rpc Logout(Token) returns (Empty);
+}
+
+message Credentials {
+  string email = 1;
+  string password = 2;
+  string name = 3;
+  string role = 4;
+}
+
+message Session {
+  string token = 1;
+  Principal principal = 2;
+}
+
+message Token {
+  string token = 1;
+}
+
+message Principal {
+  string role = 1;
+  int64 account_id = 2;
+  int64 hotel_id = 3;
+  string name = 4;
+}
+
+message Empty {}

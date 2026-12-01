@@ -1,0 +1,72 @@
+x-build: &build
+  context: .
+  dockerfile: Dockerfile
+  args:
+    GO_IMAGE: ${GO_IMAGE:-golang:1.25-alpine}
+    RUNTIME_IMAGE: ${RUNTIME_IMAGE:-alpine:3.23}
+
+x-database: &database
+  DATABASE_URL: postgres://keys:${DB_PASSWORD:?Set a local hexadecimal DB_PASSWORD}@db:5432/keys?sslmode=disable
+
+services:
+  db:
+    image: ${PG_IMAGE:-postgres:17-alpine}
+    environment:
+      POSTGRES_DB: keys
+      POSTGRES_USER: keys
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set a local hexadecimal DB_PASSWORD}
+    volumes:
+      - hotel_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -h 127.0.0.1 -U keys -d keys]
+      interval: 2s
+      timeout: 3s
+      retries: 45
+
+  migrate:
+    build:
+      <<: *build
+      target: admin
+    command: [migrate]
+    environment: *database
+    depends_on:
+      db:
+        condition: service_healthy
+
+  identity:
+    build:
+      <<: *build
+      target: identity
+    environment:
+      <<: *database
+      RPC_LISTEN: 0.0.0.0:50051
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, nc, -z, -w, '2', '127.0.0.1', '50051']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  stay:
+    build:
+      <<: *build
+      target: stay
+    environment:
+      <<: *database
+      HTTP_LISTEN: 0.0.0.0:8080
+      IDENTITY_ADDR: identity:50051
+    ports:
+      - '127.0.0.1:${HTTP_PORT:-18080}:8080'
+    depends_on:
+      identity:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/health']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  hotel_data:

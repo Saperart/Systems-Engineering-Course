@@ -1,0 +1,16 @@
+{
+  "name": "keys-browser-acceptance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chromium acceptance tests for the Stay web client",
+  "scripts": {
+    "test": "node browser.cjs --fixture",
+    "test:live": "node browser.cjs --live"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

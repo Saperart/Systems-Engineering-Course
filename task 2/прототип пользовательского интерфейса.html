@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ключи — бронирование гостиниц</title>
+    <style>
+      :root {
+        --ink: #30242c;
+        --wine: #75263f;
+        --wine2: #4c172c;
+        --cream: #fcf8f2;
+        --muted: #675b61;
+        --line: #e4d7d1;
+        --rose: #f7e6e2;
+        --peach: #f7d8c8;
+        --gold: #ffda90;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--cream);
+        font:
+          16px/1.45 Arial,
+          "DejaVu Sans",
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #99452d;
+        outline-offset: 3px;
+      }
+      header {
+        background: #fffcf8;
+        border-bottom: 1px solid var(--line);
+      }
+      .bar,
+      .wrap {
+        width: min(1060px, calc(100% - 56px));
+        margin: auto;
+      }
+      .bar {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .word {
+        font:
+          800 30px/0.95 Georgia,
+          serif;
+        letter-spacing: -1.6px;
+        color: var(--wine);
+      }
+      .bar nav {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+      }
+      .link,
+      .pill,
+      .pri,
+      .sec,
+      .tab {
+        border: 0;
+        background: transparent;
+        border-radius: 10px;
+        padding: 10px 15px;
+        font-weight: 650;
+        font-size: 14px;
+      }
+      .link {
+        color: var(--wine);
+      }
+      .link:hover,
+      .sec:hover,
+      .tab:hover {
+        background: #f1ded6;
+      }
+      .pri {
+        background: var(--wine);
+        color: white;
+        border: 1px solid var(--wine);
+        padding: 12px 21px;
+      }
+      .pri:hover {
+        background: var(--wine2);
+      }
+      .sec {
+        border: 1px solid #bd9ba4;
+        color: var(--wine);
+        background: #fffaf6;
+        padding: 12px 18px;
+      }
+      .wrap {
+        padding: 27px 0 25px;
+      }
+      .k {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.55px;
+        color: var(--wine);
+        text-transform: uppercase;
+      }
+      .intro h1 {
+        font:
+          normal clamp(37px, 5vw, 56px) / 1.04 Georgia,
+          serif;
+        letter-spacing: -1.8px;
+        margin: 9px 0 10px;
+      }
+      .intro p,
+      p.hint {
+        margin: 0;
+        color: var(--muted);
+      }
+      .intro {
+        margin: 2px 0 21px;
+      }
+      .intro h1 {
+        font-size: 43px;
+      }
+      .intro p {
+        font-size: 15px;
+      }
+      .panel,
+      .ticket,
+      .notice,
+      .offer {
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: #fffdfa;
+      }
+      .panel,
+      .ticket {
+        padding: 23px;
+      }
+      .panel h2,
+      .ticket h2,
+      .offer h2,
+      .notice h2 {
+        margin: 0 0 12px;
+        font:
+          normal 27px/1.14 Georgia,
+          serif;
+        color: #382933;
+      }
+      .searchBox {
+        margin-top: 17px;
+      }
+      .searchFields {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr 0.65fr 0.9fr;
+        gap: 12px;
+      }
+      .field {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .field input,
+      .field select {
+        background: #fff;
+        border: 1px solid #d5c3c0;
+        border-radius: 9px;
+        min-width: 0;
+        width: 100%;
+        height: 42px;
+        padding: 7px 10px;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      .formFoot,
+      .row,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .formFoot {
+        border-top: 1px solid var(--line);
+        margin-top: 17px;
+        padding-top: 13px;
+      }
+      .formFoot .pri,
+      .push {
+        margin-left: auto;
+      }
+      .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .toggle input {
+        accent-color: var(--wine);
+        width: 18px;
+        height: 18px;
+      }
+      .results {
+        padding-top: 23px;
+      }
+      .lineTitle {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .lineTitle h2 {
+        font:
+          normal 27px/1.13 Georgia,
+          serif;
+        margin: 0;
+      }
+      .dim,
+      .soft {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 13px;
+      }
+      .tile {
+        background: #fff8f2;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 15px;
+      }
+      .tile.yes {
+        background: #f7e4da;
+        border-color: #c89484;
+      }
+      .tile b,
+      .tile span {
+        display: block;
+      }
+      .tile span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .tile b {
+        font-size: 16px;
+        margin: 3px 0;
+      }
+      .offer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        overflow: hidden;
+        align-items: center;
+        gap: 20px;
+        min-height: 108px;
+        padding: 17px 22px;
+      }
+      .offer h2 {
+        margin: 3px 0;
+      }
+      .offer .price {
+        text-align: right;
+      }
+      .price strong {
+        display: block;
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+      .notice {
+        padding: 18px 22px;
+      }
+      .notice h2 {
+        font-size: 23px;
+        margin: 2px 0 4px;
+      }
+      .notice p {
+        margin: 0 0 12px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .ticket {
+        background: #f4e3d6;
+        border-color: #e7cdbb;
+      }
+      .ticket .k {
+        margin-bottom: 13px;
+      }
+      .kv {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid #e3d5ce;
+        gap: 10px;
+        padding: 8px 0;
+      }
+      .kv span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .kv b {
+        text-align: right;
+      }
+      .stack {
+        display: grid;
+        gap: 13px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .actions {
+        margin-top: 18px;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--rose);
+        color: var(--wine);
+        padding: 4px 11px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .warn {
+        color: #8f2b25;
+        font-weight: 650;
+      }
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 12px 0 0;
+      }
+      .receipt {
+        border-top: 5px solid var(--wine);
+      }
+      .tabs {
+        display: flex;
+        gap: 7px;
+        margin: 0 0 17px;
+        flex-wrap: wrap;
+      }
+      .tab {
+        border-radius: 40px;
+        border: 1px solid var(--line);
+        background: #fffdfa;
+      }
+      .tab.on {
+        background: var(--wine);
+        color: white;
+        border-color: var(--wine);
+      }
+      .calendar {
+        overflow-x: auto;
+      }
+      .calendar table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 3px;
+        font-size: 14px;
+      }
+      .calendar th,
+      .calendar td {
+        text-align: center;
+        padding: 11px 5px;
+        border-radius: 6px;
+        min-width: 60px;
+      }
+      .calendar th:first-child {
+        text-align: left;
+      }
+      .calendar td {
+        background: #f1e9e2;
+      }
+      .calendar .free {
+        background: #ffe5c7;
+        color: #55380f;
+      }
+      .calendar .busy {
+        background: var(--wine);
+        color: white;
+      }
+      .role {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--wine);
+        background: var(--rose);
+        padding: 5px 11px;
+        border-radius: 20px;
+      }
+      .foot {
+        border-top: 1px solid var(--line);
+        margin-top: 22px;
+        padding-top: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .foot button {
+        border: 0;
+        background: none;
+        color: var(--wine);
+        text-decoration: underline;
+        padding: 4px 2px;
+        font-size: 12px;
+      }
+      .sp {
+        height: 12px;
+      }
+      .msg {
+        display: block;
+        color: #9b2b21;
+        margin-top: 8px;
+      }
+      .msg:empty {
+        display: none;
+      }
+      .paper {
+        white-space: normal;
+      }
+      .scenario {
+        margin-top: 13px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .scenario button {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      .scenario summary {
+        cursor: pointer;
+      }
+      .snap .scenario {
+        display: none;
+      }
+      body.snap header button,
+      body.snap button {
+        cursor: default;
+      }
+      #app {
+        min-height: 300px;
+      }
+      @media (max-width: 720px) {
+        .bar,
+        .wrap {
+          width: calc(100% - 24px);
+        }
+        .bar {
+          min-height: 58px;
+          gap: 5px;
+          flex-wrap: wrap;
+        }
+        .bar nav {
+          gap: 1px;
+        }
+        .bar nav button {
+          padding: 8px 7px;
+          font-size: 12px;
+        }
+        .bar .word {
+          font-size: 25px;
+        }
+        .wrap {
+          padding-top: 13px;
+        }
+        .k {
+          font-size: 10px;
+          letter-spacing: 0.8px;
+        }
+        .searchFields {
+          grid-template-columns: 1fr 1fr;
+        }
+        .searchFields .field:first-child {
+          grid-column: span 2;
+        }
+        .panel,
+        .ticket {
+          padding: 16px;
+        }
+        .formFoot .pri {
+          margin-left: 0;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .tiles {
+          gap: 5px;
+        }
+        .tile {
+          padding: 7px;
+        }
+        .tile span {
+          font-size: 11px;
+        }
+        .tile b {
+          font-size: 13px;
+        }
+        .offer {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 16px;
+        }
+        .offer .price {
+          grid-column: 1/-1;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 10px 0 0;
+          border-top: 1px solid var(--line);
+          text-align: left;
+        }
+        .intro h1 {
+          font-size: 33px;
+        }
+        .lineTitle {
+          align-items: flex-start;
+        }
+        .lineTitle h2 {
+          font-size: 23px;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        .foot {
+          margin-top: 15px;
+        }
+        .bar .role {
+          font-size: 11px;
+        }
+        .calendar {
+          max-width: 100%;
+        }
+        .grid > * {
+          min-width: 0;
+        }
+      }
+      .search-head {
+        background: #f5e1d6;
+        border: 1px solid #e4d7d1;
+        border-bottom: 0;
+        border-radius: 18px 18px 0 0;
+        padding: 24px 23px 20px;
+      }
+      .search-head h1 {
+        font:
+          normal clamp(32px, 4vw, 47px) / 1.08 Georgia,
+          serif;
+        letter-spacing: -1.3px;
+        margin: 0;
+      }
+      .search-head + .searchBox {
+        margin-top: 0;
+        border-radius: 0 0 18px 18px;
+      }
+      .word {
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+      .offer .k {
+        margin-bottom: 5px;
+      }
+      @media (max-width: 720px) {
+        .search-head {
+          padding: 18px 16px 16px;
+        }
+        .bar {
+          padding: 8px 0;
+          row-gap: 6px;
+        }
+        .offer .price {
+          grid-column: auto;
+        }
+      }
+      .auth-single {
+        max-width: 560px;
+      }
+      .offer .k,
+      .ticket .k,
+      .intro .k {
+        text-transform: none;
+        letter-spacing: normal;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .field input[aria-invalid="true"] {
+        border-color: #9b2b21;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <script>
+      const app = document.getElementById("app");
+      const esc = (x) =>
+        String(x ?? "").replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      const seed = () => ({
+        q: {
+          city: "Казань",
+          arr: "2027-04-10",
+          dep: "2027-04-12",
+          guests: 2,
+          budget: 10000,
+          wifi: true,
+          flex: false,
+        },
+        h: {
+          title: "Тихий двор",
+          city: "Казань",
+          addr: "ул. Садовая, 14",
+          tz: "UTC+03:00",
+          wifi: true,
+          cat: "Двухместный стандарт",
+          cap: 2,
+          rooms: ["204"],
+          rates: { "2027-04-11": 4800, "2027-04-12": 5200, "2027-04-13": 4900 },
+          pub: true,
+        },
+        guest: null,
+        selected: null,
+        bookings: [],
+        occupied: [],
+        next: 411,
+        active: null,
+        role: "guest",
+        today: "2027-04-01",
+        searched: false,
+        scene: "search",
+        msg: "",
+      });
+      let S = seed();
+      const ISO = (d) => new Date(d + "T12:00:00Z"),
+        day = (d, i) => new Date(ISO(d).getTime() + i * 86400000).toISOString().slice(0, 10),
+        numdays = (a, b) => Math.round((ISO(b) - ISO(a)) / 86400000),
+        dshort = (d) =>
+          new Intl.DateTimeFormat("ru", { day: "numeric", month: "short", timeZone: "UTC" })
+            .format(ISO(d))
+            .replace(".", ""),
+        span = (a, b) => {
+          const label = (d) =>
+            new Intl.DateTimeFormat("ru-RU", {
+              day: "numeric",
+              month: "long",
+              timeZone: "UTC",
+            }).format(ISO(d));
+          if (a.slice(0, 7) === b.slice(0, 7)) return `${Number(a.slice(8))}–${label(b)}`;
+          if (a.slice(0, 4) === b.slice(0, 4)) return `${label(a)} — ${label(b)}`;
+          return `${label(a)} ${a.slice(0, 4)} — ${label(b)} ${b.slice(0, 4)}`;
+        },
+        rub = (n) => new Intl.NumberFormat("ru-RU").format(n) + " ₽",
+        key = (x) => String(x).trim().toLowerCase();
+      const btn = (t, act, dest, cls = "pri") =>
+          `<button type="button" class="${cls}" data-act="${act}" data-dest="${dest || ""}">${t}</button>`,
+        submit = (t, dest) =>
+          `<button type="button" class="pri" data-submit="1" data-dest="${dest}">${t}</button>`,
+        fld = (title, id, val, type = "text", extra = "") =>
+          `<label class="field"><span>${title}</span><input id="${id}" name="${id}" type="${type}" value="${esc(val)}" ${extra}></label>`,
+        chk = (t, id, v) =>
+          `<label class="toggle"><input id="${id}" name="${id}" type="checkbox" ${v ? "checked" : ""}><span>${t}</span></label>`,
+        kv = (k, v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`,
+        intro = (a, b, c) =>
+          `<div class="intro">${a ? `<div class="k">${a}</div>` : ""}<h1>${b}</h1>${c ? `<p>${c}</p>` : ""}</div>`,
+        msg = () => `<span class="msg" role="alert">${esc(S.msg)}</span>`,
+        err = (t) => {
+          S.msg = t;
+          const el = document.querySelector(".msg");
+          if (el) el.textContent = t;
+          return false;
+        };
+      function go(scene) {
+        S.scene = scene;
+        S.msg = "";
+        paint();
+        window.scrollTo(0, 0);
+      }
+      function readQ() {
+        let f = document.querySelector("#q");
+        if (!f) return true;
+        let v = new FormData(f);
+        let q = {
+          city: v.get("city").trim(),
+          arr: v.get("arr"),
+          dep: v.get("dep"),
+          guests: Number(v.get("guests")),
+          budget: v.get("budget") === "" ? null : Number(v.get("budget")),
+          wifi: v.has("wifi"),
+          flex: v.has("flex"),
+        };
+        const invalid = (id, message) => {
+          const field = f.elements.namedItem(id);
+          field.focus();
+          field.setAttribute("aria-invalid", "true");
+          return err(message);
+        };
+        if (!q.city) return invalid("city", "Укажите город.");
+        if (!q.arr || q.arr < S.today)
+          return invalid("arr", "Выберите дату заезда не в прошлом.");
+        if (!q.dep || q.dep <= q.arr)
+          return invalid("dep", "Дата выезда должна быть позже даты заезда.");
+        if (q.guests < 1 || !Number.isInteger(q.guests))
+          return invalid("guests", "Укажите целое число гостей, не меньше одного.");
+        if (q.budget !== null && q.budget < 0)
+          return invalid("budget", "Бюджет не может быть отрицательным.");
+        S.q = q;
+        return true;
+      }
+      function price(h, a, b) {
+        let n = numdays(a, b);
+        if (n < 1 || n > Object.keys(h.rates).length) return null;
+        let r = 0;
+        for (let i = 0; i < n; i++) {
+          let p = h.rates[day(a, i)];
+          if (!(p > 0)) return null;
+          r += p;
+        }
+        return r;
+      }
+      function offer(a, b, filters = true) {
+        const h = S.h,
+          q = S.q;
+        if (
+          !h.pub ||
+          a < S.today ||
+          q.guests > h.cap ||
+          key(q.city) !== key(h.city) ||
+          (q.wifi && !h.wifi)
+        )
+          return null;
+        const p = price(h, a, b);
+        if (p === null || (filters && q.budget !== null && p > q.budget)) return null;
+        const room = h.rooms.find(
+          (r) =>
+            ![...S.bookings, ...S.occupied].some(
+              (v) => v.status !== "Отменена" && v.room === r && v.a < b && a < v.b,
+            ),
+        );
+        return room ? { a, b, p, room, guests: q.guests } : null;
+      }
+      function renderNavBar() {
+        const own = S.role === "hotel";
+        return `<header><div class="bar"><span class="word">Ключи</span><nav>${btn("Найти номер", "start", "search", "link")}${btn("Мои брони", "my", "my", "link")}${btn(own ? "Моя гостиница" : "Кабинет гостиницы", "owner", own ? "calendar" : "ownerlogin", "sec")}</nav></div></header>`;
+      }
+      function formSearch() {
+        let q = S.q;
+        return `<form class="panel searchBox" id="q" novalidate><div class="searchFields">${fld("Город", "city", q.city)}${fld("Заезд", "arr", q.arr, "date")}${fld("Выезд", "dep", q.dep, "date")}${fld("Гостей", "guests", q.guests, "number", 'min="1" step="1"')}${fld("Бюджет, ₽", "budget", q.budget ?? "", "number", 'min="0"')}</div><div class="formFoot">${chk("Гибкие даты ±1 день", "flex", q.flex)}${chk("Wi-Fi", "wifi", q.wifi)}${submit("Найти номера", q.flex ? "flex" : "exact")}</div>${msg()}</form>`;
+      }
+      function search() {
+        let q = S.q;
+        let s =
+          `${S.searched ? intro("", esc(q.city), "") : `<div class="search-head"><h1>Поиск гостиницы</h1></div>`}` +
+          formSearch();
+        if (!S.searched) return s;
+        const shifts = q.flex ? [-1, 0, 1] : [0],
+          items = shifts
+            .map((z) => ({ z, a: day(q.arr, z), b: day(q.dep, z) }))
+            .filter((x) => x.a >= S.today);
+        let rows = items.map((x) => offer(x.a, x.b)).filter(Boolean);
+        let cards = rows
+          .map(
+            (o) =>
+              `<article class="offer"><div><div class="k">${esc(S.h.city)} · ${span(o.a, o.b)}</div><h2>${esc(S.h.title)}</h2><span class="soft">${esc(S.h.cat)} · до ${S.h.cap} гостей${S.h.wifi ? " · Wi-Fi" : ""}</span></div><div class="price"><strong>${rub(o.p)}</strong>${btn("Выбрать номер", "pick:" + o.a, S.guest ? "review" : "login")}</div></article>`,
+          )
+          .join("");
+        return (
+          s +
+          `<section class="results"><div class="lineTitle"><h2>${q.flex ? "Варианты по датам" : rows.length ? "Доступные номера" : "Результаты поиска"}</h2><span class="dim">Цена за весь срок</span></div>${
+            q.flex
+              ? `<div class="tiles">${items
+                  .map((x) => {
+                    let o = offer(x.a, x.b);
+                    return `<div class="tile ${o ? "yes" : ""}"><span>${["На день раньше", "Ваши даты", "На день позже"][x.z + 1]}</span><b>${span(x.a, x.b)}</b><span>${o ? rub(o.p) : "Нет вариантов"}</span></div>`;
+                  })
+                  .join("")}</div>`
+              : ""
+          }${cards || `<div class="notice"><h2>Подходящих номеров нет</h2><p>${escapeEmptyMessage()}</p>${!q.flex ? btn("Проверить соседние даты", "flex", "flex", "sec") : ""}</div>`}</section>`
+        );
+      }
+      function escapeEmptyMessage() {
+        const q = S.q;
+        const options = (q.flex ? [-1, 0, 1] : [0])
+          .map((i) => offer(day(q.arr, i), day(q.dep, i), false))
+          .filter(Boolean);
+        if (q.budget !== null && options.length) {
+          const least = options.reduce((a, b) => (a.p <= b.p ? a : b));
+          if (least.p > q.budget)
+            return `На ${span(least.a, least.b)} номер стоит ${rub(least.p)}. Ваш бюджет — ${rub(q.budget)}.`;
+        }
+        return q.flex
+          ? "Попробуйте другие даты или снимите фильтры."
+          : "Можно проверить заезд на день раньше или позже.";
+      }
+      function pick(a) {
+        let b = day(a, numdays(S.q.arr, S.q.dep));
+        let o = offer(a, b);
+        if (!o) return go("sold");
+        S.selected = { ...o };
+        go(S.guest ? "review" : "login");
+      }
+      function ticket(o) {
+        return `<aside class="ticket"><div class="k">${esc(S.h.city)}</div><h2>${esc(S.h.title)}</h2><p class="soft">${esc(S.h.cat)}</p>${kv("Заезд и выезд", span(o.a, o.b))}${kv("Гостей", o.guests)}${kv("За весь срок", rub(o.p))}<p class="note">Наличными в гостинице при заселении.</p></aside>`;
+      }
+      function auth(which) {
+        let host = which === "ownerlogin",
+          reg = which === "register";
+        return (
+          intro(
+            "",
+            host ? "Вход для гостиницы" : reg ? "Регистрация гостя" : "Вход для гостя",
+            host ? "Учётную запись выдаёт оператор площадки." : "",
+          ) +
+          `<div class="${!host && S.selected ? "grid" : "auth-single"}"><form id="auth" class="panel stack" novalidate>${reg ? fld("Имя", "who", "Марина Орлова") : ""}${fld("Электронная почта", "mail", host ? "hotel@example.test" : "marina@example.test", "email")}${fld("Пароль", "pass", "demo-only", "password", 'autocomplete="off"')}${msg()}<div class="actions">${submit(host ? "Войти в кабинет" : reg ? "Создать аккаунт" : "Войти", host ? "hotelcard" : S.selected ? "review" : "my")}${!host ? btn(reg ? "Уже есть аккаунт" : "Создать аккаунт", reg ? "login" : "register", reg ? "login" : "register", "link") : ""}</div><p class="note">Это прототип. Не вводите настоящий пароль.</p></form>${!host && S.selected ? ticket(S.selected) : ""}</div>`
+        );
+      }
+      function review() {
+        let o = S.selected,
+          changed = S.scene === "changed";
+        if (!o) return search();
+        return (
+          intro(
+            "",
+            changed ? "Цена изменилась" : "Подтверждение брони",
+            changed ? "Гостиница обновила тариф. Бронь пока не оформлена." : "",
+          ) +
+          `<div class="grid"><div class="panel"><h2>Стоимость по ночам</h2>${Array.from(
+            { length: numdays(o.a, o.b) },
+            (_, i) => {
+              let a = day(o.a, i);
+              return kv(span(a, day(a, 1)), rub(S.h.rates[a]));
+            },
+          ).join(
+            "",
+          )}${changed ? kv("Предыдущая сумма", rub(o.old)) : ""}${kv("Итого за номер", rub(o.p))}<div class="actions">${btn(changed ? "Забронировать за " + rub(o.p) : "Подтвердить бронь", "book", "done")}${btn("Вернуться к поиску", "results", "flex", "link")}</div></div>${ticket(o)}</div><details class="scenario"><summary>Проверка прототипа</summary>${btn("Изменился тариф", "sim-price", "changed", "sec")} ${btn("Последний номер занят", "sim-sold", "sold", "sec")}</details>`
+        );
+      }
+      function book() {
+        let o = S.selected;
+        if (!o || !S.guest) return go("login");
+        let v = offer(o.a, o.b, false);
+        if (!v) return go("sold");
+        if (v.p !== o.p) {
+          S.selected = { ...v, old: o.p };
+          return go("changed");
+        }
+        let code = "KL-" + String(S.next++).padStart(4, "0");
+        S.bookings.push({
+          ...v,
+          code,
+          owner: S.guest.mail,
+          name: S.guest.name,
+          status: "Подтверждена",
+          title: S.h.title,
+          cat: S.h.cat,
+        });
+        S.active = code;
+        go("done");
+      }
+      function receipt() {
+        const list = S.bookings.filter((b) => b.owner === S.guest?.mail);
+        let isCancel = S.scene === "cancel";
+        let view = isCancel ? list.filter((b) => b.code === S.active) : list.slice().reverse();
+        return (
+          intro(
+            esc(S.guest?.name || ""),
+            isCancel ? "Отменить бронь?" : "Мои брони",
+            isCancel ? "Номер снова станет доступен другим гостям." : "",
+          ) +
+          (view.length
+            ? view
+                .map(
+                  (b) =>
+                    `<article class="panel receipt"><span class="badge">${esc(b.status)}</span><div class="lineTitle"><h2>${esc(b.title)}</h2><strong>${esc(b.code)}</strong></div><p>${span(b.a, b.b)} · ${esc(b.cat)} · гостей: ${b.guests}</p>${kv(b.status === "Отменена" ? "Стоимость отменённой брони" : "Наличными при заселении", rub(b.p))}${b.status === "Подтверждена" && b.a > S.today ? `<div class="actions">${isCancel ? btn("Да, отменить", "confirm-cancel", "cancelled") + btn("Оставить бронь", "my", "done", "sec") : btn("Отменить бронь", "cancel:" + b.code, "cancel", "sec")}</div><p class="note">Бесплатная отмена до 00:00 ${new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: "UTC" }).format(ISO(b.a))} по местному времени гостиницы.</p>` : b.status === "Подтверждена" ? '<p class="note">Дата заезда наступила — отмена недоступна.</p>' : ""}</article>`,
+                )
+                .join("")
+            : `<div class="notice"><h2>Пока нет броней</h2>${btn("Найти номер", "start", "search")}</div>`)
+        );
+      }
+      function hotel() {
+        let h = S.h,
+          sc = S.scene,
+          selected = sc === "calendar" ? "calendar" : sc;
+        let tabs = `<div class="tabs">${[
+          ["hotelcard", "Карточка"],
+          ["rooms", "Номера"],
+          ["rates", "Тарифы"],
+          ["calendar", "Календарь"],
+        ]
+          .map(([k, t]) => btn(t, k, k, "tab " + (selected === k ? "on" : "")))
+          .join("")}</div>`;
+        let head = intro(
+          esc(h.title),
+          {
+            hotelcard: "Карточка гостиницы",
+            rooms: "Номера и вместимость",
+            rates: "Ночные тарифы",
+            calendar: "Календарь номеров",
+          }[sc],
+          "",
+        );
+        if (sc === "calendar") {
+          let ds = Array.from({ length: 7 }, (_, i) => day("2027-04-09", i));
+          const roomrows = h.rooms
+            .map(
+              (r) =>
+                `<tr><th>№ ${esc(r)}</th>${ds
+                  .map((a) => {
+                    let b = [...S.bookings, ...S.occupied].find(
+                      (b) => b.room === r && b.status !== "Отменена" && b.a <= a && a < b.b,
+                    );
+                    return `<td class="${b ? "busy" : h.rates[a] ? "free" : ""}">${b ? "Занят" : h.rates[a] ? "Свободен" : "Нет тарифа"}</td>`;
+                  })
+                  .join("")}</tr>`,
+            )
+            .join("");
+          return (
+            head +
+            tabs +
+            `<section class="panel"><div class="lineTitle"><h2>Апрель 2027</h2><span class="role">Ночи проживания</span></div><div class="calendar"><table><thead><tr><th>Номер</th>${ds.map((a) => `<th>${dshort(a)}</th>`).join("")}</tr></thead><tbody>${roomrows}</tbody></table></div><div class="sp"></div><h2>Журнал бронирований</h2>${
+              S.bookings.length
+                ? S.bookings
+                    .slice()
+                    .reverse()
+                    .map(
+                      (b) =>
+                        `<div class="kv"><span>№ ${esc(b.room)} · ${span(b.a, b.b)} · ${esc(b.code)}</span><b>${esc(b.name)} · ${esc(b.status)}</b></div>`,
+                    )
+                    .join("")
+                : '<p class="hint">Броней пока нет.</p>'
+            }</section>`
+          );
+        }
+        let body =
+          sc === "hotelcard"
+            ? `<div class="pair">${fld("Название гостиницы", "title", h.title)}${fld("Город", "hc", h.city)}${fld("Адрес", "addr", h.addr)}${fld("Часовой пояс", "tz", h.tz)}</div>${chk("Wi-Fi", "hwifi", h.wifi)}`
+            : sc === "rooms"
+              ? `<div class="stack">${fld("Категория", "cat", h.cat)}<div class="pair">${fld("Вместимость одного номера", "cap", h.cap, "number", 'min="1"')}${fld("Номера через запятую", "rooms", h.rooms.join(", "))}</div></div>`
+              : `<div class="pair">${["10", "11", "12", "13"].map((k) => fld("Ночь с " + k + " апреля, ₽", "rate" + k, h.rates["2027-04-" + k] || "", "number", 'min="1"')).join("")}</div><p class="note">Если не указать цену, эту ночь нельзя будет забронировать.</p>`;
+        return (
+          head +
+          tabs +
+          `<div class="grid"><form id="ownerForm" class="panel stack" novalidate>${body}${msg()}<div class="actions">${submit(sc === "hotelcard" ? "Сохранить карточку" : sc === "rooms" ? "Сохранить номера" : "Опубликовать предложение", sc === "hotelcard" ? "rooms" : sc === "rooms" ? "rates" : "published")}</div></form><aside class="ticket"><div class="k">В поиске</div><h2>${esc(h.title)}</h2><p>${esc(h.city)} · ${esc(h.cat)} · до ${h.cap} гостей</p><span class="badge">${h.pub ? "Опубликована" : "Черновик"}</span></aside></div>`
+        );
+      }
+      function notice() {
+        let sold = S.scene === "sold",
+          pub = S.scene === "published";
+        return (
+          intro(
+            pub ? "Гостиница" : "Бронирование",
+            pub ? "Предложение опубликовано" : sold ? "Номер уже занят" : "Доступ закрыт",
+            pub
+              ? "Номер появится в поиске на свободные даты с указанной ценой."
+              : sold
+                ? "Этот номер уже забронировали. Выберите другие даты."
+                : "У вас нет доступа к этой записи.",
+          ) +
+          `<div class="actions">${pub ? btn("Открыть календарь", "calendar", "calendar") + btn("Посмотреть как гость", "start", "search", "sec") : btn("Вернуться к поиску", "results", "exact")}</div>`
+        );
+      }
+      function paint() {
+        let sc = S.scene;
+        let body =
+          sc === "search"
+            ? search()
+            : ["login", "register", "ownerlogin"].includes(sc)
+              ? auth(sc)
+              : ["review", "changed"].includes(sc)
+                ? review()
+                : ["my", "done", "cancel", "cancelled"].includes(sc)
+                  ? receipt()
+                  : ["hotelcard", "rooms", "rates", "calendar"].includes(sc)
+                    ? hotel()
+                    : notice();
+        app.innerHTML =
+          renderNavBar() +
+          `<div class="wrap">${body}<footer class="foot"><span>Учебный прототип</span>${btn("Начать заново", "reset", "search", "link")}</footer></div>`;
+      }
+      function act(a) {
+        if (a === "reset") {
+          S = seed();
+          return go("search");
+        }
+        if (a === "start" || a === "results") {
+          S.role = "guest";
+          if (a === "start") S.searched = false;
+          return go("search");
+        }
+        if (a === "flex") {
+          if (!readQ()) return;
+          S.q.flex = true;
+          S.searched = true;
+          return go("search");
+        }
+        if (a.startsWith("pick:")) return pick(a.slice(5));
+        if (a === "my") {
+          S.role = "guest";
+          S.selected = null;
+          return go(S.guest ? "my" : "login");
+        }
+        if (a === "owner") {
+          return go(S.role === "hotel" ? "calendar" : "ownerlogin");
+        }
+        if (a === "book") return book();
+        if (a === "sim-price") {
+          if (S.selected) {
+            S.h.rates[S.selected.a] += 400;
+            book();
+          }
+          return;
+        }
+        if (a === "sim-sold") {
+          const o = S.selected;
+          if (o) {
+            S.h.rooms.forEach((room) =>
+              S.occupied.push({ ...o, room, status: "Подтверждена" }),
+            );
+            book();
+          }
+          return;
+        }
+        if (a.startsWith("cancel:")) {
+          let b = S.bookings.find(
+            (b) =>
+              b.code === a.slice(7) &&
+              b.owner === S.guest?.mail &&
+              b.a > S.today &&
+              b.status === "Подтверждена",
+          );
+          if (!b) return go("denied");
+          S.active = b.code;
+          return go("cancel");
+        }
+        if (a === "confirm-cancel") {
+          let b = S.bookings.find(
+            (b) =>
+              b.code === S.active &&
+              b.owner === S.guest?.mail &&
+              b.a > S.today &&
+              b.status === "Подтверждена",
+          );
+          if (!b) return go("denied");
+          b.status = "Отменена";
+          return go("cancelled");
+        }
+        if (["hotelcard", "rooms", "rates", "calendar"].includes(a) && S.role !== "hotel")
+          return go("denied");
+        go(a);
+      }
+      document.addEventListener("click", (e) => {
+        let sub = e.target.closest("[data-submit]");
+        if (sub) {
+          sub.form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+          return;
+        }
+        let b = e.target.closest("[data-act]");
+        if (b) act(b.dataset.act);
+      });
+      document.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = e.target,
+          v = new FormData(f),
+          get = (k) => String(v.get(k) || "").trim();
+        if (f.id === "q") {
+          if (!readQ()) return;
+          S.searched = true;
+          go("search");
+        } else if (f.id === "auth") {
+          if (S.scene === "register" && !get("who")) return err("Укажите имя гостя.");
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("mail")))
+            return err("Проверьте адрес электронной почты.");
+          if (!get("pass")) return err("Введите тестовый пароль.");
+          if (S.scene === "ownerlogin") {
+            if (key(get("mail")) !== "hotel@example.test")
+              return err("Для демо используйте hotel@example.test.");
+            S.role = "hotel";
+            return go("hotelcard");
+          }
+          S.role = "guest";
+          S.guest = {
+            name:
+              get("who") ||
+              (S.guest?.mail === key(get("mail")) ? S.guest.name : "Марина Орлова"),
+            mail: key(get("mail")),
+          };
+          go(S.selected ? "review" : "my");
+        } else if (f.id === "ownerForm") {
+          let h = S.h;
+          if (S.role !== "hotel") return go("denied");
+          if (S.scene === "hotelcard") {
+            if (["title", "hc", "addr", "tz"].some((k) => !get(k)))
+              return err("Заполните все поля карточки.");
+            Object.assign(h, {
+              title: get("title"),
+              city: get("hc"),
+              addr: get("addr"),
+              tz: get("tz"),
+              wifi: v.has("hwifi"),
+            });
+            go("rooms");
+          } else if (S.scene === "rooms") {
+            let rooms = get("rooms")
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean),
+              cap = Number(get("cap"));
+            if (
+              !get("cat") ||
+              !Number.isInteger(cap) ||
+              cap < 1 ||
+              !rooms.length ||
+              new Set(rooms).size !== rooms.length
+            )
+              return err("Проверьте категорию, вместимость и уникальные номера.");
+            if (S.bookings.some((b) => b.status === "Подтверждена" && !rooms.includes(b.room)))
+              return err("Нельзя удалить забронированный номер.");
+            Object.assign(h, { cat: get("cat"), cap, rooms });
+            go("rates");
+          } else {
+            let rr = { ...h.rates };
+            for (let k of ["10", "11", "12", "13"]) {
+              const raw = get("rate" + k);
+              if (raw && !(Number(raw) > 0))
+                return err("Укажите положительную цену или оставьте поле пустым.");
+              if (raw) rr["2027-04-" + k] = Number(raw);
+              else delete rr["2027-04-" + k];
+            }
+            h.rates = rr;
+            h.pub = true;
+            go("published");
+          }
+        }
+      });
+      paint();
+    </script>
+  </body>
+</html>

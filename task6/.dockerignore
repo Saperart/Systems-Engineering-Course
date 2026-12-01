@@ -1,0 +1,10 @@
+**/.git
+.env*
+**/node_modules
+**/coverage*
+**/*.dump
+**/*.log
+**/bin
+**/*_test.go
+docs
+scripts

@@ -1,0 +1,543 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false" pages="1">
+  <diagram name="Предметная модель" id="model">
+    <mxGraphModel grid="0" guides="1" page="1" pageScale="1" pageWidth="1350" pageHeight="832" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rel-amenity-hotel_amenity" parent="1" edge="1" source="t-amenity" target="t-hotel_amenity" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.25;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=14;exitX=1.0;exitY=0.6265060240963856;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-hotel-hotel_amenity" parent="1" edge="1" source="t-hotel" target="t-hotel_amenity" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.25;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=14;exitX=0.5201072386058981;exitY=0.0;exitPerimeter=0;entryX=0.5201072386058981;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-hotel-hotel_rep" parent="1" edge="1" source="t-hotel" target="t-hotel_rep" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.25;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=14;exitX=1.0;exitY=0.17964071856287425;exitPerimeter=0;entryX=0.0;entryY=0.488;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="902" y="281" />
+              <mxPoint x="902" y="143" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-hotel-room_category" parent="1" edge="1" source="t-hotel" target="t-room_category" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.25;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=14;exitX=1.0;exitY=0.5209580838323353;exitPerimeter=0;entryX=0.0;entryY=0.4657534246575342;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-room_category-room" parent="1" edge="1" source="t-room_category" target="t-room" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.25;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=14;exitX=0.27882037533512066;exitY=1.0;exitPerimeter=0;entryX=0.6032171581769437;entryY=0.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1048" y="451" />
+              <mxPoint x="714" y="451" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-room_category-nightly_rate" parent="1" edge="1" source="t-room_category" target="t-nightly_rate" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.25;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=14;exitX=0.6863270777479893;exitY=1.0;exitPerimeter=0;entryX=0.6863270777479893;entryY=0.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-guest_account-booking" parent="1" edge="1" source="t-guest_account" target="t-booking" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.25;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=14;exitX=0.42091152815013405;exitY=1.0;exitPerimeter=0;entryX=0.42091152815013405;entryY=0.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-room-booking" parent="1" edge="1" source="t-room" target="t-booking" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.25;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=14;exitX=0.0;exitY=0.64;exitPerimeter=0;entryX=1.0;entryY=0.29411764705882354;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=22;fontColor=#111111;fontStyle=0;" vertex="1" id="title" value="Модель базы данных">
+          <mxGeometry x="33" y="23" width="800" height="33" as="geometry" />
+        </mxCell>
+        <object id="t-amenity" label="" Table="amenity" DDL="CREATE TABLE amenity (&#10;  amenity_id integer GENERATED ALWAYS AS IDENTITY NOT NULL,&#10;  name text NOT NULL,&#10;  PRIMARY KEY (amenity_id),&#10;  UNIQUE (name),&#10;  CHECK (btrim(name) &lt;&gt; '')&#10;);&#10;">
+          <mxCell parent="1" style="rounded=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;html=0;" vertex="1">
+            <mxGeometry x="33" y="82" width="373" height="83" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="t-amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#111111;fontStyle=1;" vertex="1" id="amenity-name" value="amenity">
+          <mxGeometry x="11" y="0" width="351" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-amenity" style="shape=rectangle;strokeColor=none;fillColor=#555555;" vertex="1" id="amenity-line" value="">
+          <mxGeometry x="0" y="34" width="373" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="amenity-f-amenity_id" value="amenity_id">
+          <mxGeometry x="11" y="37" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="amenity-type-amenity_id" value="integer">
+          <mxGeometry x="155" y="37" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="amenity-key-amenity_id" value="PK">
+          <mxGeometry x="282" y="37" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="amenity-f-name" value="name">
+          <mxGeometry x="11" y="58" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="amenity-type-name" value="text">
+          <mxGeometry x="155" y="58" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="amenity-key-name" value="UQ">
+          <mxGeometry x="282" y="58" width="86" height="21" as="geometry" />
+        </mxCell>
+        <object id="t-hotel" label="" Table="hotel" DDL="CREATE TABLE hotel (&#10;  hotel_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,&#10;  name text NOT NULL,&#10;  city text NOT NULL,&#10;  address text NOT NULL,&#10;  time_zone text NOT NULL,&#10;  is_published boolean DEFAULT false NOT NULL,&#10;  PRIMARY KEY (hotel_id),&#10;  CHECK (btrim(name) &lt;&gt; ''),&#10;  CHECK (btrim(city) &lt;&gt; ''),&#10;  CHECK (btrim(address) &lt;&gt; ''),&#10;  CHECK (btrim(time_zone) &lt;&gt; '')&#10;);&#10;CREATE INDEX ix_hotel_city ON hotel (lower(city)) WHERE is_published;" Trigger="CREATE FUNCTION check_hotel_zone() RETURNS trigger LANGUAGE plpgsql AS $$&#10;BEGIN&#10; IF NOT EXISTS (SELECT 1 FROM pg_timezone_names WHERE name=NEW.time_zone) THEN RAISE EXCEPTION 'unknown hotel time zone' USING ERRCODE='23514'; END IF;&#10; RETURN NEW;&#10;END $$;&#10;CREATE TRIGGER tr_hotel_zone BEFORE INSERT OR UPDATE OF time_zone ON hotel FOR EACH ROW EXECUTE FUNCTION check_hotel_zone();">
+          <mxCell parent="1" style="rounded=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;html=0;" vertex="1">
+            <mxGeometry x="489" y="251" width="373" height="167" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#111111;fontStyle=1;" vertex="1" id="hotel-name" value="hotel">
+          <mxGeometry x="11" y="0" width="351" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="shape=rectangle;strokeColor=none;fillColor=#555555;" vertex="1" id="hotel-line" value="">
+          <mxGeometry x="0" y="34" width="373" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-f-hotel_id" value="hotel_id">
+          <mxGeometry x="11" y="37" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-type-hotel_id" value="bigint">
+          <mxGeometry x="155" y="37" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-key-hotel_id" value="PK">
+          <mxGeometry x="282" y="37" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-f-name" value="name">
+          <mxGeometry x="11" y="58" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-type-name" value="text">
+          <mxGeometry x="155" y="58" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-key-name" value="">
+          <mxGeometry x="282" y="58" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-f-city" value="city">
+          <mxGeometry x="11" y="79" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-type-city" value="text">
+          <mxGeometry x="155" y="79" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-key-city" value="">
+          <mxGeometry x="282" y="79" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-f-address" value="address">
+          <mxGeometry x="11" y="100" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-type-address" value="text">
+          <mxGeometry x="155" y="100" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-key-address" value="">
+          <mxGeometry x="282" y="100" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-f-time_zone" value="time_zone">
+          <mxGeometry x="11" y="121" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-type-time_zone" value="text">
+          <mxGeometry x="155" y="121" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-key-time_zone" value="">
+          <mxGeometry x="282" y="121" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-f-is_published" value="is_published">
+          <mxGeometry x="11" y="142" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-type-is_published" value="boolean">
+          <mxGeometry x="155" y="142" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel-key-is_published" value="">
+          <mxGeometry x="282" y="142" width="86" height="21" as="geometry" />
+        </mxCell>
+        <object id="t-hotel_amenity" label="" Table="hotel_amenity" DDL="CREATE TABLE hotel_amenity (&#10;  hotel_amenity_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,&#10;  hotel_id bigint NOT NULL,&#10;  amenity_id integer NOT NULL,&#10;  PRIMARY KEY (hotel_amenity_id),&#10;  UNIQUE (hotel_id, amenity_id)&#10;);&#10;ALTER TABLE hotel_amenity ADD FOREIGN KEY (amenity_id) REFERENCES amenity (amenity_id) ON DELETE RESTRICT ON UPDATE RESTRICT;&#10;ALTER TABLE hotel_amenity ADD FOREIGN KEY (hotel_id) REFERENCES hotel (hotel_id) ON DELETE RESTRICT ON UPDATE RESTRICT;&#10;CREATE INDEX ix_amenity_hotels ON hotel_amenity (amenity_id, hotel_id);" UniqueKeys="UQ1 = (hotel_id, amenity_id)">
+          <mxCell parent="1" style="rounded=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;html=0;" vertex="1">
+            <mxGeometry x="489" y="82" width="373" height="104" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#111111;fontStyle=1;" vertex="1" id="hotel_amenity-name" value="hotel_amenity">
+          <mxGeometry x="11" y="0" width="351" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="shape=rectangle;strokeColor=none;fillColor=#555555;" vertex="1" id="hotel_amenity-line" value="">
+          <mxGeometry x="0" y="34" width="373" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_amenity-f-hotel_amenity_id" value="hotel_amenity_id">
+          <mxGeometry x="11" y="37" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_amenity-type-hotel_amenity_id" value="bigint">
+          <mxGeometry x="155" y="37" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_amenity-key-hotel_amenity_id" value="PK">
+          <mxGeometry x="282" y="37" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_amenity-f-hotel_id" value="hotel_id">
+          <mxGeometry x="11" y="58" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_amenity-type-hotel_id" value="bigint">
+          <mxGeometry x="155" y="58" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_amenity-key-hotel_id" value="FK, UQ1">
+          <mxGeometry x="282" y="58" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_amenity-f-amenity_id" value="amenity_id">
+          <mxGeometry x="11" y="79" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_amenity-type-amenity_id" value="integer">
+          <mxGeometry x="155" y="79" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_amenity" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_amenity-key-amenity_id" value="FK, UQ1">
+          <mxGeometry x="282" y="79" width="86" height="21" as="geometry" />
+        </mxCell>
+        <object id="t-hotel_rep" label="" Table="hotel_rep" DDL="CREATE TABLE hotel_rep (&#10;  rep_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,&#10;  hotel_id bigint NOT NULL,&#10;  email text NOT NULL,&#10;  password_hash text NOT NULL,&#10;  PRIMARY KEY (rep_id),&#10;  UNIQUE (email),&#10;  CHECK (email = lower(btrim(email)) AND email &lt;&gt; ''),&#10;  CHECK (btrim(password_hash) &lt;&gt; '')&#10;);&#10;ALTER TABLE hotel_rep ADD FOREIGN KEY (hotel_id) REFERENCES hotel (hotel_id) ON DELETE RESTRICT ON UPDATE RESTRICT;&#10;CREATE INDEX ix_rep_hotel ON hotel_rep (hotel_id);">
+          <mxCell parent="1" style="rounded=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;html=0;" vertex="1">
+            <mxGeometry x="944" y="82" width="373" height="125" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#111111;fontStyle=1;" vertex="1" id="hotel_rep-name" value="hotel_rep">
+          <mxGeometry x="11" y="0" width="351" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="shape=rectangle;strokeColor=none;fillColor=#555555;" vertex="1" id="hotel_rep-line" value="">
+          <mxGeometry x="0" y="34" width="373" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-f-rep_id" value="rep_id">
+          <mxGeometry x="11" y="37" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-type-rep_id" value="bigint">
+          <mxGeometry x="155" y="37" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-key-rep_id" value="PK">
+          <mxGeometry x="282" y="37" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-f-hotel_id" value="hotel_id">
+          <mxGeometry x="11" y="58" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-type-hotel_id" value="bigint">
+          <mxGeometry x="155" y="58" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-key-hotel_id" value="FK">
+          <mxGeometry x="282" y="58" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-f-email" value="email">
+          <mxGeometry x="11" y="79" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-type-email" value="text">
+          <mxGeometry x="155" y="79" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-key-email" value="UQ">
+          <mxGeometry x="282" y="79" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-f-password_hash" value="password_hash">
+          <mxGeometry x="11" y="100" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-type-password_hash" value="text">
+          <mxGeometry x="155" y="100" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-hotel_rep" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="hotel_rep-key-password_hash" value="">
+          <mxGeometry x="282" y="100" width="86" height="21" as="geometry" />
+        </mxCell>
+        <object id="t-guest_account" label="" Table="guest_account" DDL="CREATE TABLE guest_account (&#10;  guest_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,&#10;  full_name text NOT NULL,&#10;  email text NOT NULL,&#10;  password_hash text NOT NULL,&#10;  PRIMARY KEY (guest_id),&#10;  UNIQUE (email),&#10;  CHECK (email = lower(btrim(email)) AND email &lt;&gt; ''),&#10;  CHECK (btrim(full_name) &lt;&gt; ''),&#10;  CHECK (btrim(password_hash) &lt;&gt; '')&#10;);&#10;">
+          <mxCell parent="1" style="rounded=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;html=0;" vertex="1">
+            <mxGeometry x="33" y="266" width="373" height="125" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#111111;fontStyle=1;" vertex="1" id="guest_account-name" value="guest_account">
+          <mxGeometry x="11" y="0" width="351" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="shape=rectangle;strokeColor=none;fillColor=#555555;" vertex="1" id="guest_account-line" value="">
+          <mxGeometry x="0" y="34" width="373" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-f-guest_id" value="guest_id">
+          <mxGeometry x="11" y="37" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-type-guest_id" value="bigint">
+          <mxGeometry x="155" y="37" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-key-guest_id" value="PK">
+          <mxGeometry x="282" y="37" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-f-full_name" value="full_name">
+          <mxGeometry x="11" y="58" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-type-full_name" value="text">
+          <mxGeometry x="155" y="58" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-key-full_name" value="">
+          <mxGeometry x="282" y="58" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-f-email" value="email">
+          <mxGeometry x="11" y="79" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-type-email" value="text">
+          <mxGeometry x="155" y="79" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-key-email" value="UQ">
+          <mxGeometry x="282" y="79" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-f-password_hash" value="password_hash">
+          <mxGeometry x="11" y="100" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-type-password_hash" value="text">
+          <mxGeometry x="155" y="100" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-guest_account" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="guest_account-key-password_hash" value="">
+          <mxGeometry x="282" y="100" width="86" height="21" as="geometry" />
+        </mxCell>
+        <object id="t-room_category" label="" Table="room_category" DDL="CREATE TABLE room_category (&#10;  room_category_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,&#10;  hotel_id bigint NOT NULL,&#10;  category_no smallint NOT NULL,&#10;  name text NOT NULL,&#10;  capacity smallint NOT NULL,&#10;  PRIMARY KEY (room_category_id),&#10;  UNIQUE (hotel_id, category_no),&#10;  UNIQUE (hotel_id, name),&#10;  CHECK (category_no &gt; 0),&#10;  CHECK (capacity &gt; 0),&#10;  CHECK (btrim(name) &lt;&gt; '')&#10;);&#10;ALTER TABLE room_category ADD FOREIGN KEY (hotel_id) REFERENCES hotel (hotel_id) ON DELETE RESTRICT ON UPDATE RESTRICT;" UniqueKeys="UQ1 = (hotel_id, category_no); UQ2 = (hotel_id, name)">
+          <mxCell parent="1" style="rounded=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;html=0;" vertex="1">
+            <mxGeometry x="944" y="270" width="373" height="146" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#111111;fontStyle=1;" vertex="1" id="room_category-name" value="room_category">
+          <mxGeometry x="11" y="0" width="351" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="shape=rectangle;strokeColor=none;fillColor=#555555;" vertex="1" id="room_category-line" value="">
+          <mxGeometry x="0" y="34" width="373" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-f-room_category_id" value="room_category_id">
+          <mxGeometry x="11" y="37" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-type-room_category_id" value="bigint">
+          <mxGeometry x="155" y="37" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-key-room_category_id" value="PK">
+          <mxGeometry x="282" y="37" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-f-hotel_id" value="hotel_id">
+          <mxGeometry x="11" y="58" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-type-hotel_id" value="bigint">
+          <mxGeometry x="155" y="58" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-key-hotel_id" value="FK, UQ1, UQ2">
+          <mxGeometry x="282" y="58" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-f-category_no" value="category_no">
+          <mxGeometry x="11" y="79" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-type-category_no" value="smallint">
+          <mxGeometry x="155" y="79" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-key-category_no" value="UQ1">
+          <mxGeometry x="282" y="79" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-f-name" value="name">
+          <mxGeometry x="11" y="100" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-type-name" value="text">
+          <mxGeometry x="155" y="100" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-key-name" value="UQ2">
+          <mxGeometry x="282" y="100" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-f-capacity" value="capacity">
+          <mxGeometry x="11" y="121" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-type-capacity" value="smallint">
+          <mxGeometry x="155" y="121" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room_category" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="room_category-key-capacity" value="">
+          <mxGeometry x="282" y="121" width="86" height="21" as="geometry" />
+        </mxCell>
+        <object id="t-room" label="" Table="room" DDL="CREATE TABLE room (&#10;  room_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,&#10;  hotel_id bigint NOT NULL,&#10;  category_no smallint NOT NULL,&#10;  room_no text NOT NULL,&#10;  PRIMARY KEY (room_id),&#10;  UNIQUE (hotel_id, room_no),&#10;  CHECK (btrim(room_no) &lt;&gt; '')&#10;);&#10;ALTER TABLE room ADD FOREIGN KEY (hotel_id, category_no) REFERENCES room_category (hotel_id, category_no) ON DELETE RESTRICT ON UPDATE RESTRICT;&#10;CREATE INDEX ix_room_category ON room (hotel_id, category_no);">
+          <mxCell parent="1" style="rounded=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;html=0;" vertex="1">
+            <mxGeometry x="489" y="508" width="373" height="125" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#111111;fontStyle=1;" vertex="1" id="room-name" value="room">
+          <mxGeometry x="11" y="0" width="351" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="shape=rectangle;strokeColor=none;fillColor=#555555;" vertex="1" id="room-line" value="">
+          <mxGeometry x="0" y="34" width="373" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room-f-room_id" value="room_id">
+          <mxGeometry x="11" y="37" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room-type-room_id" value="bigint">
+          <mxGeometry x="155" y="37" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="room-key-room_id" value="PK">
+          <mxGeometry x="282" y="37" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room-f-hotel_id" value="hotel_id">
+          <mxGeometry x="11" y="58" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room-type-hotel_id" value="bigint">
+          <mxGeometry x="155" y="58" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="room-key-hotel_id" value="FK">
+          <mxGeometry x="282" y="58" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room-f-category_no" value="category_no">
+          <mxGeometry x="11" y="79" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room-type-category_no" value="smallint">
+          <mxGeometry x="155" y="79" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="room-key-category_no" value="FK">
+          <mxGeometry x="282" y="79" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room-f-room_no" value="room_no">
+          <mxGeometry x="11" y="100" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="room-type-room_no" value="text">
+          <mxGeometry x="155" y="100" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-room" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="room-key-room_no" value="">
+          <mxGeometry x="282" y="100" width="86" height="21" as="geometry" />
+        </mxCell>
+        <object id="t-nightly_rate" label="" Table="nightly_rate" DDL="CREATE TABLE nightly_rate (&#10;  nightly_rate_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,&#10;  hotel_id bigint NOT NULL,&#10;  category_no smallint NOT NULL,&#10;  night date NOT NULL,&#10;  price_rub numeric(12,2) NOT NULL,&#10;  PRIMARY KEY (nightly_rate_id),&#10;  UNIQUE (hotel_id, category_no, night),&#10;  CHECK (price_rub &gt; 0 AND price_rub &lt;&gt; 'NaN'::numeric)&#10;);&#10;ALTER TABLE nightly_rate ADD FOREIGN KEY (hotel_id, category_no) REFERENCES room_category (hotel_id, category_no) ON DELETE RESTRICT ON UPDATE RESTRICT;" UniqueKeys="UQ1 = (hotel_id, category_no, night)">
+          <mxCell parent="1" style="rounded=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;html=0;" vertex="1">
+            <mxGeometry x="944" y="508" width="373" height="146" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#111111;fontStyle=1;" vertex="1" id="nightly_rate-name" value="nightly_rate">
+          <mxGeometry x="11" y="0" width="351" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="shape=rectangle;strokeColor=none;fillColor=#555555;" vertex="1" id="nightly_rate-line" value="">
+          <mxGeometry x="0" y="34" width="373" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-f-nightly_rate_id" value="nightly_rate_id">
+          <mxGeometry x="11" y="37" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-type-nightly_rate_id" value="bigint">
+          <mxGeometry x="155" y="37" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-key-nightly_rate_id" value="PK">
+          <mxGeometry x="282" y="37" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-f-hotel_id" value="hotel_id">
+          <mxGeometry x="11" y="58" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-type-hotel_id" value="bigint">
+          <mxGeometry x="155" y="58" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-key-hotel_id" value="FK, UQ1">
+          <mxGeometry x="282" y="58" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-f-category_no" value="category_no">
+          <mxGeometry x="11" y="79" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-type-category_no" value="smallint">
+          <mxGeometry x="155" y="79" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-key-category_no" value="FK, UQ1">
+          <mxGeometry x="282" y="79" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-f-night" value="night">
+          <mxGeometry x="11" y="100" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-type-night" value="date">
+          <mxGeometry x="155" y="100" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-key-night" value="UQ1">
+          <mxGeometry x="282" y="100" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-f-price_rub" value="price_rub">
+          <mxGeometry x="11" y="121" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-type-price_rub" value="numeric(12,2)">
+          <mxGeometry x="155" y="121" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-nightly_rate" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="nightly_rate-key-price_rub" value="">
+          <mxGeometry x="282" y="121" width="86" height="21" as="geometry" />
+        </mxCell>
+        <object id="t-booking" label="" Table="booking" DDL="CREATE TABLE booking (&#10;  booking_id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,&#10;  code text NOT NULL,&#10;  guest_id bigint NOT NULL,&#10;  room_id bigint NOT NULL,&#10;  arrive_on date NOT NULL,&#10;  leave_on date NOT NULL,&#10;  guests smallint NOT NULL,&#10;  total_rub numeric(12,2) NOT NULL,&#10;  status text DEFAULT 'confirmed' NOT NULL,&#10;  created_at timestamptz DEFAULT now() NOT NULL,&#10;  cancelled_at timestamptz,&#10;  PRIMARY KEY (booking_id),&#10;  UNIQUE (code),&#10;  CHECK (leave_on &gt; arrive_on),&#10;  CHECK (guests &gt; 0),&#10;  CHECK (total_rub &gt; 0 AND total_rub &lt;&gt; 'NaN'::numeric),&#10;  CHECK ((status = 'confirmed' AND cancelled_at IS NULL) OR (status = 'cancelled' AND cancelled_at IS NOT NULL AND cancelled_at &gt;= created_at)),&#10;  CHECK (btrim(code) &lt;&gt; '')&#10;);&#10;ALTER TABLE booking ADD FOREIGN KEY (guest_id) REFERENCES guest_account (guest_id) ON DELETE RESTRICT ON UPDATE RESTRICT;&#10;ALTER TABLE booking ADD FOREIGN KEY (room_id) REFERENCES room (room_id) ON DELETE RESTRICT ON UPDATE RESTRICT;&#10;ALTER TABLE booking ADD CONSTRAINT ex_booking_overlap EXCLUDE USING gist (room_id WITH =, daterange(arrive_on, leave_on, '[)') WITH &amp;&amp;) WHERE (status = 'confirmed');&#10;CREATE INDEX ix_guest_history ON booking (guest_id, created_at DESC);&#10;CREATE INDEX ix_room_calendar ON booking (room_id, arrive_on);" Trigger="CREATE FUNCTION guard_booking() RETURNS trigger LANGUAGE plpgsql AS $$&#10;DECLARE zone_name text;&#10;BEGIN&#10; IF TG_OP='DELETE' THEN RAISE EXCEPTION 'booking history cannot be deleted' USING ERRCODE='23514'; END IF;&#10; IF OLD.status&lt;&gt;'confirmed' OR NEW.status&lt;&gt;'cancelled' OR (to_jsonb(NEW)-'status'-'cancelled_at') IS DISTINCT FROM (to_jsonb(OLD)-'status'-'cancelled_at') THEN&#10;  RAISE EXCEPTION 'only cancellation is allowed' USING ERRCODE='23514';&#10; END IF;&#10; SELECT h.time_zone INTO STRICT zone_name FROM room r JOIN hotel h USING(hotel_id) WHERE r.room_id=OLD.room_id;&#10; IF (statement_timestamp() AT TIME ZONE zone_name)::date &gt;= OLD.arrive_on THEN RAISE EXCEPTION 'too late to cancel' USING ERRCODE='23514'; END IF;&#10; NEW.cancelled_at=statement_timestamp(); RETURN NEW;&#10;END $$;&#10;CREATE TRIGGER tr_booking_guard BEFORE UPDATE OR DELETE ON booking FOR EACH ROW EXECUTE FUNCTION guard_booking();" PrerequisiteDDL="CREATE EXTENSION IF NOT EXISTS btree_gist;">
+          <mxCell parent="1" style="rounded=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1;html=0;" vertex="1">
+            <mxGeometry x="33" y="508" width="373" height="272" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#111111;fontStyle=1;" vertex="1" id="booking-name" value="booking">
+          <mxGeometry x="11" y="0" width="351" height="35" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="shape=rectangle;strokeColor=none;fillColor=#555555;" vertex="1" id="booking-line" value="">
+          <mxGeometry x="0" y="34" width="373" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-booking_id" value="booking_id">
+          <mxGeometry x="11" y="37" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-booking_id" value="bigint">
+          <mxGeometry x="155" y="37" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-booking_id" value="PK">
+          <mxGeometry x="282" y="37" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-code" value="code">
+          <mxGeometry x="11" y="58" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-code" value="text">
+          <mxGeometry x="155" y="58" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-code" value="UQ">
+          <mxGeometry x="282" y="58" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-guest_id" value="guest_id">
+          <mxGeometry x="11" y="79" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-guest_id" value="bigint">
+          <mxGeometry x="155" y="79" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-guest_id" value="FK">
+          <mxGeometry x="282" y="79" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-room_id" value="room_id">
+          <mxGeometry x="11" y="100" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-room_id" value="bigint">
+          <mxGeometry x="155" y="100" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-room_id" value="FK">
+          <mxGeometry x="282" y="100" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-arrive_on" value="arrive_on">
+          <mxGeometry x="11" y="121" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-arrive_on" value="date">
+          <mxGeometry x="155" y="121" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-arrive_on" value="">
+          <mxGeometry x="282" y="121" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-leave_on" value="leave_on">
+          <mxGeometry x="11" y="142" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-leave_on" value="date">
+          <mxGeometry x="155" y="142" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-leave_on" value="">
+          <mxGeometry x="282" y="142" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-guests" value="guests">
+          <mxGeometry x="11" y="163" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-guests" value="smallint">
+          <mxGeometry x="155" y="163" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-guests" value="">
+          <mxGeometry x="282" y="163" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-total_rub" value="total_rub">
+          <mxGeometry x="11" y="184" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-total_rub" value="numeric(12,2)">
+          <mxGeometry x="155" y="184" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-total_rub" value="">
+          <mxGeometry x="282" y="184" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-status" value="status">
+          <mxGeometry x="11" y="205" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-status" value="text">
+          <mxGeometry x="155" y="205" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-status" value="">
+          <mxGeometry x="282" y="205" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-created_at" value="created_at">
+          <mxGeometry x="11" y="226" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-created_at" value="timestamptz">
+          <mxGeometry x="155" y="226" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-created_at" value="">
+          <mxGeometry x="282" y="226" width="86" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-f-cancelled_at" value="cancelled_at">
+          <mxGeometry x="11" y="247" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=15;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-type-cancelled_at" value="timestamptz">
+          <mxGeometry x="155" y="247" width="127" height="21" as="geometry" />
+        </mxCell>
+        <mxCell parent="t-booking" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=13;fontColor=#111111;fontStyle=0;" vertex="1" id="booking-key-cancelled_at" value="NULL">
+          <mxGeometry x="282" y="247" width="86" height="21" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
